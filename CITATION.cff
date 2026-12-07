@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "pqblocks-sigstore-ml-dsa: FIPS 204 ML-DSA Verification and DSSE/Rekor Protocol Glue for Sigstore"
+version: 0.1.0
+date-released: 2026-12-07
+license: Apache-2.0
+repository-code: "https://github.com/PQBlocks/sigstore-ml-dsa"
+url: "https://pqblocks.github.io"
+authors:
+  - family-names: Dubey
+    given-names: Govind
+    email: govinddubeycse+pqblocks@gmail.com
+    alias: MrGovindDubey
+keywords:
+  - post-quantum-cryptography
+  - ml-dsa
+  - fips-204
+  - sigstore
+  - dsse
+  - rekor
+  - rfc-9881

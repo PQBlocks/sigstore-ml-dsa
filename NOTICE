@@ -1,0 +1,8 @@
+PQBlocks sigstore-ml-dsa (pqblocks-sigstore-ml-dsa)
+Copyright 2026 Govind Dubey (@MrGovindDubey) <govinddubeycse+pqblocks@gmail.com>
+
+This product includes software developed for the PQBlocks project
+(https://pqblocks.github.io).
+
+ML-DSA cryptographic operations delegate to the Python `cryptography`
+package (https://cryptography.io), licensed under Apache-2.0 OR BSD-3-Clause.

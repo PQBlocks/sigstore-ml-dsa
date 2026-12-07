@@ -1,0 +1,45 @@
+{
+  "case_id": "MLDSA87_msg1024",
+  "implementation": "pqblocks-sigstore-ml-dsa",
+  "implementation_version": "0.1.0",
+  "baseline_implementation": "cryptography-hazmat-mldsa (raw)",
+  "baseline_version": "51.0.1",
+  "level": "ML-DSA-87",
+  "message_size_bytes": 1024,
+  "signature_size_bytes": 4627,
+  "full_parameters": {
+    "warmup_iters": 30,
+    "timed_iters_target": 1000,
+    "wall_clock_budget_s_per_side": 30.0,
+    "context": null
+  },
+  "seed": 1796626401,
+  "wall_clock": 1796626539.1668422,
+  "elapsed_s": 0.348,
+  "hardware_fingerprint": {
+    "machine": "x86_64",
+    "system": "Linux",
+    "release": "7.3.7-2-cachyos",
+    "python": "3.14.10",
+    "cpu_count": 8,
+    "cpu_model": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+    "cpu_freq_mhz": 4200.0,
+    "governor": "powersave",
+    "cryptography_version": "51.0.1",
+    "pqblocks_sigstore_ml_dsa_version": "0.1.0"
+  },
+  "result": {
+    "level": "ML-DSA-87",
+    "message_size_bytes": 1024,
+    "iterations_ours": 1000,
+    "iterations_incumbent": 1000,
+    "p50_ms_ours": 0.162604,
+    "p99_ms_ours": 0.302253,
+    "p50_ms_incumbent": 0.160874,
+    "p99_ms_incumbent": 0.299576,
+    "ratio_ours_over_incumbent": 1.0108,
+    "output_equality": true,
+    "ours_verdict": true,
+    "incumbent_verdict": true
+  }
+}

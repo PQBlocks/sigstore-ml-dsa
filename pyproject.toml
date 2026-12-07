@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqblocks-sigstore-ml-dsa"
+version = "0.1.0"
+description = "FIPS 204 ML-DSA verification and DSSE/Rekor protocol glue for Sigstore"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [
+    { name = "Govind Dubey", email = "govinddubeycse+pqblocks@gmail.com" },
+]
+maintainers = [
+    { name = "Govind Dubey", email = "govinddubeycse+pqblocks@gmail.com" },
+]
+keywords = [
+    "post-quantum",
+    "ml-dsa",
+    "fips-204",
+    "sigstore",
+    "dsse",
+    "rekor",
+    "rfc-9881",
+    "pqc",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security :: Cryptography",
+    "Typing :: Typed",
+]
+dependencies = [
+    "cryptography>=50.0.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "sigstore-models>=0.0.8",
+    "hypothesis>=6.100.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=5.0.0",
+    "sigstore-models>=0.0.8",
+    "hypothesis>=6.100.0",
+]
+
+[project.urls]
+Homepage = "https://pqblocks.github.io"
+Repository = "https://github.com/PQBlocks/sigstore-ml-dsa"
+Documentation = "https://github.com/PQBlocks/sigstore-ml-dsa#readme"
+Issues = "https://github.com/PQBlocks/sigstore-ml-dsa/issues"
+
+[project.scripts]
+pqblocks-sigstore-ml-dsa = "pqblocks_sigstore_ml_dsa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pqblocks_sigstore_ml_dsa = ["py.typed"]
