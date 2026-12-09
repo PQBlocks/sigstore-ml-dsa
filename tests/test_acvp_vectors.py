@@ -33,9 +33,22 @@ def _level_from_parameter_set(ps: str):
     }[ps]
 
 
-def _get_sigver_test_cases() -> list[tuple]:
+def _get_sigver_test_cases() -> list:
     """Load pure ML-DSA external ACVP sigVer test cases for pytest parametrization."""
-    groups = load_acvp_groups("ML-DSA-sigVer-FIPS204")
+    try:
+        groups = load_acvp_groups("ML-DSA-sigVer-FIPS204")
+    except FileNotFoundError as exc:
+        return [
+            pytest.param(
+                0,
+                "",
+                "",
+                "",
+                False,
+                None,
+                marks=pytest.mark.skip(reason=f"External ACVP vectors unavailable: {exc}"),
+            )
+        ]
     cases = []
     for group_idx, group in enumerate(groups):
         if group.get("signatureInterface") != "external":
@@ -59,9 +72,22 @@ def _get_sigver_test_cases() -> list[tuple]:
     return cases
 
 
-def _get_siggen_test_cases() -> list[tuple]:
+def _get_siggen_test_cases() -> list:
     """Load pure ML-DSA external seed-key ACVP sigGen test cases."""
-    groups = load_acvp_groups("ML-DSA-sigGen-FIPS204-tr1")
+    try:
+        groups = load_acvp_groups("ML-DSA-sigGen-FIPS204-tr1")
+    except FileNotFoundError as exc:
+        return [
+            pytest.param(
+                0,
+                MLDSA44PrivateKey,
+                "",
+                "",
+                None,
+                "",
+                marks=pytest.mark.skip(reason=f"External ACVP vectors unavailable: {exc}"),
+            )
+        ]
     cases = []
     for group_idx, group in enumerate(groups):
         if group.get("signatureInterface") != "external":

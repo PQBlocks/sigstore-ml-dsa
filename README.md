@@ -3,6 +3,9 @@
 [![Status: Stable](https://img.shields.io/badge/status-Stable-059669.svg)](https://pqblocks.github.io)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python: >=3.11](https://img.shields.io/badge/python-%3E%3D3.11-3776ab.svg)](pyproject.toml)
+[![CI](https://github.com/PQBlocks/sigstore-ml-dsa/actions/workflows/ci.yml/badge.svg)](https://github.com/PQBlocks/sigstore-ml-dsa/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/pqblocks-sigstore-ml-dsa.svg)](https://pypi.org/project/pqblocks-sigstore-ml-dsa/)
+[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-0f172a.svg)](https://pqblocks.github.io/packages/sigstore-ml-dsa/)
 
 FIPS 204 ML-DSA (`ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`) signing, verification, RFC 9881 X.509 certificate envelopes, DSSE v1 envelope assembly, and Rekor log metadata glue for Sigstore workflows.
 
@@ -10,6 +13,8 @@ FIPS 204 ML-DSA (`ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`) signing, verification, R
 > `pqblocks-sigstore-ml-dsa` delegates all FIPS 204 ML-DSA cryptographic primitives to [`cryptography`](https://cryptography.io/) (`cryptography>=50.0.1`) rather than re-implementing lattice arithmetic in Python. This package is conformance-verified against NIST ACVP and Project Wycheproof test vectors; it is not FIPS 140-3 certified.
 
 ## Installation
+
+**PyPI:** [https://pypi.org/project/pqblocks-sigstore-ml-dsa/](https://pypi.org/project/pqblocks-sigstore-ml-dsa/) · **Docs:** [https://pqblocks.github.io/packages/sigstore-ml-dsa/](https://pqblocks.github.io/packages/sigstore-ml-dsa/)
 
 ```bash
 pip install pqblocks-sigstore-ml-dsa

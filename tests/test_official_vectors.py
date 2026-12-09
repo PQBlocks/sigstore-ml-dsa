@@ -110,7 +110,10 @@ class TestWycheproofVerify:
     @pytest.mark.parametrize("set_name", VERIFY_SETS)
     def test_wycheproof_verify_set(self, set_name):
         """Run all test cases in a Wycheproof ML-DSA verify set."""
-        groups = load_wycheproof_groups(set_name)
+        try:
+            groups = load_wycheproof_groups(set_name)
+        except FileNotFoundError as exc:
+            pytest.skip(f"External Wycheproof vectors unavailable: {exc}")
         assert groups, f"no groups loaded for {set_name}"
 
         passed, failed, total, errors = _run_verify_set(set_name, groups)
@@ -133,7 +136,10 @@ class TestWycheproofVerify:
         all_errors = []
 
         for set_name in VERIFY_SETS:
-            groups = load_wycheproof_groups(set_name)
+            try:
+                groups = load_wycheproof_groups(set_name)
+            except FileNotFoundError as exc:
+                pytest.skip(f"External Wycheproof vectors unavailable: {exc}")
             passed, failed, total, errors = _run_verify_set(set_name, groups)
             summary[set_name] = {"passed": passed, "failed": failed, "total": total}
             grand_total += total
